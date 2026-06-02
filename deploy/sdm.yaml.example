@@ -1,0 +1,25 @@
+# SDM proxy configuration
+# Размещение: /etc/sdm/sdm.yaml
+
+listen:
+  proxy: 0.0.0.0:5432
+  admin: 127.0.0.1:8080
+
+upstream:
+  host: 127.0.0.1
+  port: 5433
+
+# enforce: блокируем атаки и логируем
+# passive: только логируем, запросы проходят
+mode: enforce
+
+logging:
+  level: info           # trace | debug | info | warn | error
+  file:  /var/log/sdm/sdm.log
+
+incidents_db:
+  conninfo: "host=127.0.0.1 port=5433 user=sdm password=change_me_in_prod dbname=app sslmode=disable"
+
+# Bearer-token для admin REST API.
+# ВАЖНО: ОБЯЗАТЕЛЬНО смените на длинный случайный токен в проде.
+# admin_token: "jduubsobgrsgoidg.duihapfbrsigsnr4i35p6o54dnqobeuesbrfzxoxjzoiczd0vzhdvd8so.zdvbdzovbdorqo3202bapbe8gbsoei4bw8sbfoe" щас не реализоват
